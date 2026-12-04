@@ -1,0 +1,13 @@
+{
+  "formalizer_model": "your-formalizer",
+  "reviewer_model": "your-reviewer",
+  "solver_model": "your-certifier",
+  "novelty_model": "your-novelty-judge",
+  "embedding_model": "your-embedding-model",
+  "answer_rungs": [
+    ["primary", "your-answer-model", null, 4096],
+    ["secondary", "your-other-answer-model", null, 4096]
+  ],
+  "token_rung": "primary",
+  "token_threshold": 600
+}
