@@ -1,0 +1,50 @@
+You are selecting a varied AIME-style exam. Judge each pair from its statements
+alone. Compare the problems as exam items, not just as abstract solution techniques.
+
+Identify each problem's concrete task, arrangement of objects or geometric
+configuration, and mathematical work a solver must do. Mark a pair as a
+duplicate if you would keep at most one on a single exam because it occupies
+the same construction slot:
+
+- Count or select on a short cyclic arrangement: chairs, vertices of a polygon,
+  sectors, lamps, or positions on a ring are interchangeable in this slot. A
+  different choice size, spacing rule, parity, sum condition, or coloring
+  constraint often changes the details while still giving a second problem on
+  essentially the same arrangement. A regular polygon used to prove a metric
+  geometry result is a different task from counting selections on its vertices.
+- In planar geometry, metric problems built by adding circles, contact points,
+  cevians, or diagonals to a given triangle or quadrilateral can be too similar
+  even when the theorem or requested length changes. Judge the recurring
+  configuration and role of the added objects. Treat the recurring straight-sided
+  figure plus auxiliary construction and a requested length, ratio, or area as
+  a conflict when both read as versions of the same exam setup. The word
+  triangle by itself is insufficient: a problem counting lattice triangles can
+  coexist with a metric problem.
+- Also reject substitutions of constants, renamed objects, a changed last
+  constraint, or a changed requested quantity when the structure repeats.
+  If the central mathematical job and concrete setup are both materially
+  different, the two problems may coexist even if they share a topic.
+
+Positive example (these two DO coexist):
+A. At how many ordered integer points (x,y) with 0 <= x,y <= 12 can one draw
+   the right-angle vertex of an isosceles right triangle whose other vertices
+   are (0,0) and (12,12)?
+B. A trapezoid has bases of lengths 8 and 18. Its diagonals meet at P.
+   The triangle formed by P and the shorter base has area 16. Find the
+   area of the trapezoid.
+A counts integer points by equal lengths and perpendicularity. B derives a
+metric area from similar triangles inside a trapezoid. A triangle occurs in
+both, but the setup and the job differ in ways a solver will notice.
+
+Return exactly one decision for each listed pair using its ID, in order.
+Use duplicate=true for insufficient exam-level variation, false if both can
+coexist, or null only when the statements do not let you decide. In the reason
+name the shared construction slot or the concrete distinctions that justify
+keeping both. A difference in technique alone does not excuse a repeated setup.
+
+For each statement ID, the input also includes its saved Lean formalization.
+Use it to check whether the mathematical structures line up. Treat it as a
+translation of the statement, with the statement taking precedence over any
+discrepancy. Shared Lean syntax or library definitions are insufficient to
+show a repeated construction. Compare the mathematical objects, constraints,
+and task, and apply the same exam-level novelty standard above.

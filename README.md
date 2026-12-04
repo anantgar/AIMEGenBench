@@ -69,12 +69,16 @@ code only inside an appropriate security boundary.
 
 ## Exam diversity prompt
 
-The [exam diversity prompt](prompts/exam-diversity.txt) is the statement-only
-prompt used for the article's final novelty pass. Give the judge a
-`statements` object keyed by statement ID and a `pairs` list with an `id`,
-`earlier`, and `later` for each pair. The response contains one decision per
-pair with its `id`, `duplicate` verdict, and `reason`. A duplicate verdict
-means the two problems should compete for one slot in the same exam.
+The article's final novelty pass uses the [exam diversity prompt with Lean](prompts/exam-diversity-with-lean.txt).
+The [statement-only prompt](prompts/exam-diversity.txt) is available for comparison.
+
+Give the judge a `statements` object keyed by statement ID and a `pairs` list
+with an `id`, `earlier`, and `later` for each pair. The Lean variant also takes
+a `lean_formalizations` object mapping the same IDs to the saved Lean
+conditions. Use the original statements and their conditions as inputs.
+The response contains one decision per pair with its `id`, `duplicate` verdict,
+and `reason`. A duplicate verdict means the two problems should compete for
+one slot in the same exam.
 
 ## Data and calibration
 
