@@ -67,6 +67,15 @@ code only inside an appropriate security boundary.
 - **−1** for an established invalid statement, including a non-unique answer.
 - **Unresolved** for indeterminate pipeline or judge responses.
 
+## Exam diversity prompt
+
+The [exam diversity prompt](prompts/exam-diversity.txt) is the statement-only
+prompt used for the article's final novelty pass. Give the judge a
+`statements` object keyed by statement ID and a `pairs` list with an `id`,
+`earlier`, and `later` for each pair. The response contains one decision per
+pair with its `id`, `duplicate` verdict, and `reason`. A duplicate verdict
+means the two problems should compete for one slot in the same exam.
+
 ## Data and calibration
 
 The [data directory](data/) contains the Golden v2 labels and splits and an
